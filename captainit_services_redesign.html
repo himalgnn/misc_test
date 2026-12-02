@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Managed IT, cybersecurity, cloud, consulting, infrastructure and business continuity services for Southern California businesses.">
+  <title>IT Services | Captain IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #043776;
+      --navy-dark: #061f3e;
+      --navy-deep: #05172d;
+      --blue: #015bbb;
+      --blue-bright: #0878d8;
+      --orange: #ee7225;
+      --orange-dark: #d95e12;
+      --light-blue: #eff7ff;
+      --pale-blue: #dceeff;
+      --ink: #142536;
+      --muted: #5c6c79;
+      --line: #dce6ee;
+      --white: #fff;
+      --surface: #f8fafc;
+      --shadow: 0 18px 50px rgba(4, 55, 118, .11);
+      --shadow-sm: 0 8px 25px rgba(4, 55, 118, .08);
+      --radius: 22px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: "Open Sans", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.nav-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3, h4 {
+      font-family: "Urbanist", sans-serif;
+      line-height: 1.08;
+      letter-spacing: -.025em;
+    }
+    h1 { font-size: clamp(3rem, 5.8vw, 5.2rem); }
+    h2 { font-size: clamp(2.15rem, 4vw, 3.55rem); }
+    h3 { font-size: 1.35rem; }
+    svg { display: block; }
+    :focus-visible { outline: 3px solid rgba(238, 114, 37, .4); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    .container { width: min(calc(100% - 40px), var(--container)); margin-inline: auto; }
+    .skip-link {
+      position: fixed;
+      z-index: 999;
+      top: -70px;
+      left: 18px;
+      padding: 10px 17px;
+      border-radius: 0 0 10px 10px;
+      background: var(--navy-deep);
+      color: white;
+      text-decoration: none;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 17px;
+      color: var(--blue);
+      font-family: "Urbanist", sans-serif;
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 2px; background: var(--orange); content: ""; }
+    .section-heading { max-width: 700px; }
+    .section-heading.center { margin-inline: auto; text-align: center; }
+    .section-heading.center .eyebrow::after { width: 25px; height: 2px; background: var(--orange); content: ""; }
+    .section-heading h2 { margin-bottom: 16px; color: var(--navy-deep); }
+    .section-heading p { color: var(--muted); font-size: 1.04rem; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: "Urbanist", sans-serif;
+      font-size: .92rem;
+      font-weight: 800;
+      line-height: 1;
+      text-decoration: none;
+      transition: transform .2s, background .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--orange); color: white; box-shadow: 0 12px 28px rgba(238, 114, 37, .27); }
+    .button-primary:hover { background: var(--orange-dark); box-shadow: 0 15px 32px rgba(238, 114, 37, .34); }
+    .button-outline { border-color: rgba(255, 255, 255, .45); color: white; }
+    .button-outline:hover { background: rgba(255, 255, 255, .1); }
+    .button-light { border-color: #bcd8ee; background: white; color: var(--navy); }
+    .button-light:hover { border-color: var(--blue); }
+    .icon { width: 24px; height: 24px; }
+    .icon-sm { width: 17px; height: 17px; }
+
+    .utility { background: var(--navy-deep); color: #d2e2ef; font-size: .74rem; }
+    .utility-inner { min-height: 35px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .utility p { margin: 0; }
+    .utility-links { display: flex; gap: 20px; }
+    .utility a { color: white; font-weight: 700; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+      border-bottom: 1px solid rgba(4, 55, 118, .09);
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 5px 20px rgba(4, 55, 118, .05);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .logo img { width: 215px; height: auto; }
+    .desktop-nav { align-self: stretch; display: flex; align-items: center; gap: 2px; }
+    .nav-item { position: relative; height: 100%; display: flex; align-items: center; }
+    .nav-link {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 12px;
+      color: #283948;
+      font-family: "Urbanist", sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-link::after {
+      position: absolute;
+      right: 12px;
+      bottom: 16px;
+      left: 12px;
+      height: 2px;
+      background: var(--orange);
+      content: "";
+      opacity: 0;
+      transform: scaleX(.5);
+      transition: .2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--orange-dark); }
+    .nav-link:hover::after, .nav-link.active::after { opacity: 1; transform: scaleX(1); }
+    .header-button { min-height: 45px; padding-inline: 19px; font-size: .84rem; }
+    .mega {
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 50%;
+      visibility: hidden;
+      width: 730px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 0 0 18px 18px;
+      background: white;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translate(-50%, -6px);
+      transition: .18s;
+    }
+    .nav-item:hover .mega, .nav-item:focus-within .mega { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+    .mega-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px 24px; }
+    .mega h4 { margin: 2px 0 7px; color: var(--navy); font-size: .77rem; letter-spacing: .08em; text-transform: uppercase; }
+    .mega a { display: block; padding: 4px 0; color: var(--muted); font-size: .77rem; font-weight: 600; text-decoration: none; }
+    .mega a:hover { color: var(--orange-dark); }
+    .mobile-toggle {
+      display: none;
+      width: 45px;
+      height: 45px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      color: var(--navy);
+    }
+    .mobile-nav {
+      position: fixed;
+      z-index: 90;
+      inset: 115px 0 0;
+      visibility: hidden;
+      overflow-y: auto;
+      padding: 22px;
+      background: white;
+      opacity: 0;
+      transform: translateX(18px);
+      transition: .2s;
+    }
+    .mobile-nav.open { visibility: visible; opacity: 1; transform: none; }
+    .mobile-nav > a, .mobile-nav summary {
+      display: block;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--line);
+      color: var(--navy-deep);
+      font-family: "Urbanist", sans-serif;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .mobile-nav summary { cursor: pointer; }
+    .mobile-subnav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 18px; padding: 10px 4px 18px; }
+    .mobile-subnav a { padding: 6px 0; color: var(--muted); font-size: .78rem; text-decoration: none; }
+    .mobile-nav .button { margin-top: 18px; color: white; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 78px 0 74px;
+      background:
+        radial-gradient(circle at 16% 90%, rgba(16, 114, 205, .42), transparent 33%),
+        linear-gradient(120deg, var(--navy-deep) 0%, var(--navy) 57%, #07599e 100%);
+      color: white;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      content: "";
+      mask-image: linear-gradient(90deg, #000, transparent 65%);
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: .97fr 1.03fr; gap: 62px; align-items: center; }
+    .hero .eyebrow { color: #9ed5ff; }
+    .hero h1 { max-width: 670px; margin-bottom: 20px; }
+    .hero h1 span { color: #ffac75; }
+    .hero-copy > p { max-width: 620px; margin-bottom: 28px; color: #d5e6f3; font-size: clamp(1rem, 1.7vw, 1.18rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-checks { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .hero-checks li { display: flex; align-items: center; gap: 7px; color: #d6e8f5; font-size: .78rem; font-weight: 600; }
+    .hero-checks svg { color: #ff9e5b; }
+    .hero-media { position: relative; padding: 12px 6px 30px 18px; }
+    .hero-image { overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 26px; box-shadow: 0 30px 70px rgba(0,0,0,.25); }
+    .hero-image img { width: 100%; aspect-ratio: 1.18; object-fit: cover; }
+    .monitor-card {
+      position: absolute;
+      right: -10px;
+      bottom: 0;
+      width: min(330px, 82%);
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 17px;
+      background: rgba(255,255,255,.96);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+    }
+    .monitor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .monitor-head strong { color: var(--navy-deep); font-family: "Urbanist", sans-serif; }
+    .online { display: flex; align-items: center; gap: 7px; color: #20804f; font-size: .67rem; font-weight: 800; text-transform: uppercase; }
+    .online::before { width: 8px; height: 8px; border-radius: 50%; background: #2cb56d; box-shadow: 0 0 0 4px rgba(44,181,109,.14); content: ""; }
+    .monitor-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 13px; }
+    .monitor-item { padding: 10px 5px; border-radius: 10px; background: var(--light-blue); color: var(--blue); text-align: center; }
+    .monitor-item svg { margin: 0 auto 5px; }
+    .monitor-item span { display: block; color: var(--muted); font-size: .63rem; font-weight: 700; }
+    .hero-badge { position: absolute; top: 0; left: 0; display: grid; width: 68px; height: 68px; place-items: center; border-radius: 18px; background: var(--orange); box-shadow: 0 15px 35px rgba(238,114,37,.3); }
+
+    .category-section { padding: 102px 0; }
+    .category-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
+    .category-note { max-width: 310px; padding-left: 17px; border-left: 3px solid var(--orange); color: var(--muted); font-size: .88rem; }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      min-height: 245px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--navy-deep);
+      color: white;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      isolation: isolate;
+      transition: transform .24s, box-shadow .24s;
+    }
+    .category-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .category-card::before { position: absolute; z-index: -2; inset: 0; background: var(--card-image) center/cover; content: ""; transition: transform .4s; }
+    .category-card:hover::before { transform: scale(1.05); }
+    .category-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(2,24,49,.08), rgba(4,34,69,.96)); content: ""; }
+    .category-icon { position: absolute; top: 19px; left: 19px; display: grid; width: 45px; height: 45px; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 13px; background: rgba(1,91,187,.9); }
+    .category-card h3 { margin-bottom: 7px; color: white; font-size: 1.25rem; }
+    .category-card p { margin-bottom: 17px; color: #d5e6f2; font-size: .78rem; line-height: 1.5; }
+    .category-meta { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.16); font-size: .7rem; font-weight: 700; }
+    .category-meta span:last-child { display: flex; align-items: center; gap: 6px; color: #ffae76; }
+
+    .explorer-section { padding: 98px 0; background: var(--light-blue); }
+    .explorer-shell {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 285px 1fr;
+      margin-top: 38px;
+      border: 1px solid #cfe2f2;
+      border-radius: 25px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .explorer-nav { padding: 18px; border-right: 1px solid var(--line); background: #f8fbff; }
+    .explorer-tab {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: #425563;
+      font-family: "Urbanist", sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      text-align: left;
+      transition: .18s;
+    }
+    .explorer-tab:hover { background: #eaf5ff; color: var(--blue); }
+    .explorer-tab.active { background: var(--blue); color: white; box-shadow: 0 8px 20px rgba(1,91,187,.2); }
+    .explorer-tab svg { flex: 0 0 auto; }
+    .explorer-panel { display: grid; grid-template-columns: 1fr .82fr; gap: 30px; min-height: 525px; padding: 34px; }
+    .panel-copy { display: flex; flex-direction: column; }
+    .panel-kicker { margin-bottom: 10px; color: var(--orange-dark); font-size: .71rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .panel-copy h3 { margin-bottom: 12px; color: var(--navy-deep); font-size: 2rem; }
+    .panel-copy > p { color: var(--muted); font-size: .9rem; }
+    .panel-copy h4 { margin: 17px 0 10px; color: var(--navy); font-size: .84rem; letter-spacing: .06em; text-transform: uppercase; }
+    .panel-bullets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 15px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .panel-bullets li { display: flex; gap: 7px; color: #425563; font-size: .76rem; }
+    .panel-bullets li::before { color: var(--orange); font-weight: 800; content: "✓"; }
+    .related { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 23px; }
+    .related a { padding: 7px 9px; border: 1px solid #cfe0ed; border-radius: 999px; color: var(--navy); background: white; font-size: .68rem; font-weight: 700; text-decoration: none; }
+    .related a:hover { border-color: var(--blue); color: var(--blue); }
+    .panel-copy .button { align-self: flex-start; margin-top: auto; }
+    .panel-media { position: relative; overflow: hidden; min-height: 360px; border-radius: 17px; background: var(--navy-deep); }
+    .panel-media img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+    .included-card { position: absolute; right: 15px; bottom: 15px; left: 15px; padding: 17px; border: 1px solid rgba(255,255,255,.25); border-radius: 13px; background: rgba(4,55,118,.9); color: white; backdrop-filter: blur(7px); }
+    .included-card strong { display: block; margin-bottom: 8px; font-family: "Urbanist", sans-serif; }
+    .included-card span { display: inline-flex; align-items: center; gap: 5px; margin: 3px 10px 3px 0; color: #d9ebf8; font-size: .65rem; }
+
+    .benefits { padding: 100px 0; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 38px; }
+    .benefit-card { padding: 24px 18px; border: 1px solid var(--line); border-radius: 16px; background: white; text-align: center; box-shadow: var(--shadow-sm); transition: transform .2s, border-color .2s; }
+    .benefit-card:hover { border-color: #a9cdec; transform: translateY(-4px); }
+    .benefit-icon { display: grid; width: 50px; height: 50px; margin: 0 auto 18px; place-items: center; border-radius: 14px; background: var(--light-blue); color: var(--blue); }
+    .benefit-card h3 { margin-bottom: 8px; color: var(--navy-deep); font-size: 1rem; }
+    .benefit-card p { margin: 0; color: var(--muted); font-size: .74rem; line-height: 1.5; }
+
+    .industries { position: relative; overflow: hidden; padding: 84px 0; background: linear-gradient(120deg, var(--navy-deep), var(--navy)); color: white; }
+    .industries::before { position: absolute; inset: 0; background: radial-gradient(circle at 85% 30%, rgba(25,137,229,.3), transparent 28%); content: ""; }
+    .industries-inner { position: relative; }
+    .industries .section-heading h2 { color: white; }
+    .industries .section-heading p { color: #c7dceb; }
+    .industries .eyebrow { color: #9ed5ff; }
+    .industry-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 34px; }
+    .industry-card { padding: 19px 8px; border: 1px solid rgba(255,255,255,.15); border-radius: 13px; background: rgba(255,255,255,.96); color: var(--navy); text-align: center; text-decoration: none; transition: transform .2s; }
+    .industry-card:hover { transform: translateY(-4px); }
+    .industry-card svg { margin: 0 auto 11px; color: var(--blue); }
+    .industry-card span { display: block; font-family: "Urbanist", sans-serif; font-size: .73rem; font-weight: 800; line-height: 1.25; }
+
+    .process { padding: 100px 0; }
+    .process-line { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 45px; }
+    .process-line::before { position: absolute; z-index: 0; top: 22px; right: 9%; left: 9%; height: 2px; background: #cfe0ee; content: ""; }
+    .process-step { position: relative; z-index: 1; text-align: center; }
+    .step-number { display: grid; width: 46px; height: 46px; margin: 0 auto 20px; place-items: center; border: 6px solid white; border-radius: 50%; background: var(--blue); color: white; font-family: "Urbanist", sans-serif; font-size: .78rem; font-weight: 800; box-shadow: 0 0 0 1px #bdd2e3; }
+    .process-step:first-child .step-number, .process-step:last-child .step-number { background: var(--orange); }
+    .process-step h3 { margin-bottom: 7px; color: var(--navy-deep); font-size: 1.05rem; }
+    .process-step p { margin: 0; color: var(--muted); font-size: .73rem; }
+
+    .trust { padding: 88px 0; background: var(--surface); }
+    .trust-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .quote-card { position: relative; overflow: hidden; padding: 36px; border-radius: 20px; background: var(--navy); color: white; }
+    .quote-card::after { position: absolute; right: -55px; bottom: -85px; width: 210px; height: 210px; border: 40px solid rgba(255,255,255,.05); border-radius: 50%; content: ""; }
+    .quote-mark { color: #ff9e5b; font-family: Georgia, serif; font-size: 4.3rem; line-height: .6; }
+    .quote-card blockquote { max-width: 700px; margin: 20px 0 22px; font-family: "Urbanist", sans-serif; font-size: clamp(1.25rem, 2.4vw, 1.8rem); font-weight: 600; line-height: 1.35; }
+    .quote-card cite { color: #bcd6e9; font-size: .8rem; font-style: normal; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat { display: flex; flex-direction: column; justify-content: center; padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: white; box-shadow: var(--shadow-sm); text-align: center; }
+    .stat strong { display: block; color: var(--navy); font-family: "Urbanist", sans-serif; font-size: 2rem; line-height: 1; }
+    .stat span { margin-top: 7px; color: var(--muted); font-size: .7rem; font-weight: 700; }
+
+    .faq { padding: 100px 0; }
+    .faq-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 65px; align-items: start; }
+    .faq-aside { padding: 28px; border-radius: 19px; background: var(--light-blue); }
+    .faq-aside h2 { margin-bottom: 12px; color: var(--navy-deep); font-size: 2.2rem; }
+    .faq-aside p { color: var(--muted); font-size: .85rem; }
+    .faq-aside a { color: var(--blue); font-family: "Urbanist", sans-serif; font-weight: 800; text-decoration: none; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { position: relative; padding: 21px 45px 21px 0; color: var(--navy-deep); font-family: "Urbanist", sans-serif; font-size: 1.06rem; font-weight: 800; cursor: pointer; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { position: absolute; top: 18px; right: 2px; display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; background: var(--light-blue); color: var(--blue); content: "+"; font-size: 1.2rem; }
+    .faq details[open] summary::after { color: var(--orange-dark); content: "−"; }
+    .faq details p { padding: 0 45px 20px 0; color: var(--muted); font-size: .86rem; }
+
+    .contact { padding: 88px 0; background: linear-gradient(120deg, var(--navy-deep), var(--navy)); color: white; }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 54px; align-items: start; }
+    .contact-copy .eyebrow { color: #9ed5ff; }
+    .contact-copy h2 { margin-bottom: 15px; color: white; }
+    .contact-copy > p { color: #c8ddeb; }
+    .contact-lines { display: grid; gap: 11px; margin-top: 28px; }
+    .contact-line { display: flex; align-items: center; gap: 11px; color: white; font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .contact-line span { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; background: rgba(255,255,255,.1); color: #ff9e5b; }
+    .consult-box { margin-top: 30px; padding: 20px; border: 1px solid rgba(255,255,255,.16); border-radius: 15px; background: rgba(255,255,255,.06); }
+    .consult-box strong { display: block; margin-bottom: 7px; font-family: "Urbanist", sans-serif; font-size: 1.1rem; }
+    .consult-box p { margin-bottom: 15px; color: #c8ddeb; font-size: .77rem; }
+    .contact-form { padding: 28px; border-radius: 20px; background: white; box-shadow: 0 25px 60px rgba(0,0,0,.23); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--navy-deep); font-size: .72rem; font-weight: 700; }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid #cfdae3;
+      border-radius: 9px;
+      background: #fbfdff;
+      color: var(--ink);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field input { height: 45px; padding: 0 12px; }
+    .field textarea { min-height: 105px; padding: 11px 12px; resize: vertical; }
+    .field input:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(1,91,187,.1); outline: 0; }
+    .form-submit { width: 100%; margin-top: 18px; border: 0; }
+    .form-status { min-height: 20px; margin: 10px 0 0; color: #25734b; font-size: .74rem; text-align: center; }
+
+    .site-footer { padding: 58px 0 22px; background: var(--navy-deep); color: #bcd1e1; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 50px; padding-bottom: 42px; }
+    .footer-brand img { width: 205px; padding: 9px; border-radius: 6px; background: white; }
+    .footer-brand p { max-width: 330px; margin: 18px 0; font-size: .77rem; }
+    .area-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .area-tags span { padding: 4px 8px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; font-size: .62rem; }
+    .footer-col h3 { margin-bottom: 15px; color: white; font-size: .86rem; letter-spacing: .07em; text-transform: uppercase; }
+    .footer-col a { display: block; margin: 7px 0; color: #bcd1e1; font-size: .75rem; text-decoration: none; }
+    .footer-col a:hover { color: #ffab72; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: .66rem; }
+    .footer-bottom p { margin: 0; }
+    .footer-bottom div { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-bottom a { color: #bcd1e1; text-decoration: none; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 1050px) {
+      .desktop-nav, .header-button { display: none; }
+      .mobile-toggle { display: flex; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefit-grid { grid-template-columns: repeat(3, 1fr); }
+      .industry-grid { grid-template-columns: repeat(4, 1fr); }
+      .explorer-shell { grid-template-columns: 235px 1fr; }
+      .explorer-panel { grid-template-columns: 1fr; }
+      .panel-media { min-height: 290px; }
+      .category-note { display: none; }
+    }
+
+    @media (max-width: 780px) {
+      .utility { display: none; }
+      .header-inner { min-height: 74px; }
+      .logo img { width: 185px; }
+      .mobile-nav { inset-block-start: 74px; }
+      .hero { padding: 60px 0 68px; }
+      .hero-grid, .trust-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-media { max-width: 620px; margin-top: 16px; }
+      .category-section, .explorer-section, .benefits, .process, .faq { padding: 78px 0; }
+      .explorer-shell { display: block; }
+      .explorer-nav { display: flex; overflow-x: auto; gap: 7px; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+      .explorer-tab { width: auto; flex: 0 0 auto; white-space: nowrap; }
+      .process-line { grid-template-columns: 1fr; gap: 0; }
+      .process-line::before { top: 20px; bottom: 20px; left: 22px; width: 2px; height: auto; }
+      .process-step { display: grid; grid-template-columns: 46px 1fr; gap: 16px; padding-bottom: 26px; text-align: left; }
+      .step-number { margin: 0; }
+      .industry-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(calc(100% - 28px), var(--container)); }
+      h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
+      .hero-actions { display: grid; }
+      .hero-actions .button { width: 100%; }
+      .hero-checks { display: grid; gap: 9px; }
+      .hero-media { padding-left: 0; }
+      .hero-badge { top: 20px; left: -7px; width: 55px; height: 55px; }
+      .monitor-card { position: relative; right: auto; bottom: auto; width: 94%; margin: -32px auto 0; }
+      .category-grid, .benefit-grid { grid-template-columns: 1fr; }
+      .category-card { min-height: 230px; }
+      .explorer-panel { padding: 22px; }
+      .panel-bullets { grid-template-columns: 1fr; }
+      .trust-grid { display: block; }
+      .quote-card { margin-bottom: 14px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .mobile-subnav { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M4 5h16v11H4V5Zm4 15h8m-4-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.8 8.5 7 10 4.2-1.5 7-5.6 7-10V6l-7-3Zm-3 9 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="14" width="16" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7h.01M8 17h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.9A6 6 0 0 0 6 8.4 4.8 4.8 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 5H6v16h12V5h-3M9 3h6v4H9V3Zm0 10 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5m2 5a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6h4v6m2 0V9h4v11m2 0V4h4v16M3 20h19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6m1-9a2.5 2.5 0 1 0 0-5m1 8c2.8 0 5 2.2 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V8l8-4 8 4v13M8 11h2m4 0h2m-8 4h2m4 0h2M3 21h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3 4 6c1 7 7 13 14 14l3-3-5-4-2 2c-2.4-1-4-2.6-5-5l2-2-4-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3V6Zm1 1 8 7 8-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="utility">
+    <div class="container utility-inner">
+      <p>Dependable IT support for businesses across Southern California</p>
+      <div class="utility-links"><a href="mailto:hello@captainit.com">hello@captainit.com</a><a href="tel:8008349795">(800) 834-9795</a></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="https://captainit.com/" aria-label="Captain IT home"><img src="https://captainit.com/wp-content/uploads/2025/06/captain-logo.svg" alt="Captain IT"></a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <div class="nav-item"><a class="nav-link" href="https://captainit.com/about-us/">About Us</a></div>
+        <div class="nav-item">
+          <a class="nav-link active" href="#services">Services <span aria-hidden="true">⌄</span></a>
+          <div class="mega">
+            <div class="mega-grid">
+              <div><h4>Support</h4><a href="https://captainit.com/managed-service-provider-los-angeles/">Managed IT Services</a><a href="https://captainit.com/co-managed-it-services-los-angeles/">Co-Managed IT</a><a href="https://captainit.com/it-support-los-angeles/">Managed IT Support</a><a href="https://captainit.com/help-desk-support-los-angeles/">Help Desk Support</a></div>
+              <div><h4>Security & Strategy</h4><a href="https://captainit.com/cybersecurity-services-los-angeles/">Managed Cybersecurity</a><a href="https://captainit.com/it-consulting-los-angeles/">IT Consulting</a><a href="https://captainit.com/virtual-cio-services-los-angeles/">Virtual CIO Services</a><a href="https://captainit.com/governance-risk-and-compliance-services-los-angeles/">Risk & Compliance</a></div>
+              <div><h4>Cloud & Infrastructure</h4><a href="https://captainit.com/cloud-services-los-angeles/">Managed Cloud Services</a><a href="https://captainit.com/network-support-los-angeles/">Network Support</a><a href="https://captainit.com/server-virtualization-los-angeles/">Server Virtualization</a><a href="#services">View All Services</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="https://captainit.com/industries/">Industries</a></div>
+        <div class="nav-item"><a class="nav-link" href="https://captainit.com/blog/">Resources</a></div>
+        <div class="nav-item"><a class="nav-link" href="https://captainit.com/contact-us/">Contact Us</a></div>
+      </nav>
+      <a class="button button-primary header-button" href="#contact">Book A Consultation</a>
+      <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="https://captainit.com/about-us/">About Us</a>
+    <details><summary>Services</summary><div class="mobile-subnav"><a href="https://captainit.com/managed-service-provider-los-angeles/">Managed IT Services</a><a href="https://captainit.com/co-managed-it-services-los-angeles/">Co-Managed IT</a><a href="https://captainit.com/cybersecurity-services-los-angeles/">Cybersecurity</a><a href="https://captainit.com/it-consulting-los-angeles/">IT Consulting</a><a href="https://captainit.com/cloud-services-los-angeles/">Cloud Services</a><a href="https://captainit.com/network-support-los-angeles/">Network Support</a></div></details>
+    <a href="https://captainit.com/industries/">Industries</a>
+    <a href="https://captainit.com/blog/">Resources</a>
+    <a href="https://captainit.com/contact-us/">Contact Us</a>
+    <a class="button button-primary" href="#contact">Book A Consultation</a>
+  </nav>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Business technology, handled</span>
+          <h1>Complete IT Services to <span>Power Your Business</span></h1>
+          <p>From managed IT and cybersecurity to cloud, consulting, and infrastructure, Captain IT keeps Southern California businesses secure, productive, and ready for what’s next.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">Book A Consultation <svg class="icon-sm"><use href="#i-arrow"/></svg></a>
+            <a class="button button-outline" href="#services">Explore Services</a>
+          </div>
+          <ul class="hero-checks">
+            <li><svg class="icon-sm"><use href="#i-check"/></svg>Local, responsive support</li>
+            <li><svg class="icon-sm"><use href="#i-check"/></svg>Security built into every layer</li>
+            <li><svg class="icon-sm"><use href="#i-check"/></svg>A roadmap—not just quick fixes</li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <div class="hero-badge"><svg class="icon" style="width:34px;height:34px"><use href="#i-chart"/></svg></div>
+          <div class="hero-image"><img src="https://captainit.com/wp-content/uploads/2025/06/Services.jpg" alt="IT professionals reviewing business systems"></div>
+          <div class="monitor-card">
+            <div class="monitor-head"><strong>Your IT, under control</strong><span class="online">Protected</span></div>
+            <div class="monitor-items">
+              <div class="monitor-item"><svg class="icon"><use href="#i-shield"/></svg><span>Security</span></div>
+              <div class="monitor-item"><svg class="icon"><use href="#i-clock"/></svg><span>Monitoring</span></div>
+              <div class="monitor-item"><svg class="icon"><use href="#i-chart"/></svg><span>Strategy</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-section" id="services">
+      <div class="container">
+        <div class="category-head reveal">
+          <div class="section-heading"><span class="eyebrow">Everything we serve</span><h2>One partner across your entire technology environment.</h2><p>Explore solutions by category and find the right path for today’s challenge and tomorrow’s growth.</p></div>
+          <p class="category-note">Every service is designed to work together, eliminating gaps between support, security, cloud, and strategy.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card reveal" href="#explorer" data-category-jump="managed" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/IT-Support.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-monitor"/></svg></span><h3>Managed IT Services</h3><p>Proactive monitoring, support, and complete IT management.</p><div class="category-meta"><span>7 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+          <a class="category-card reveal" href="#explorer" data-category-jump="security" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/Managed-Cybersecurity.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Cybersecurity Services</h3><p>Threat protection, monitoring, compliance, and response.</p><div class="category-meta"><span>7 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+          <a class="category-card reveal" href="#explorer" data-category-jump="consulting" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/IT-Consulting.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-compass"/></svg></span><h3>IT Consulting Services</h3><p>Technology strategy, assessment, and implementation guidance.</p><div class="category-meta"><span>5 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+          <a class="category-card reveal" href="#explorer" data-category-jump="infrastructure" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/Server-Support.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-server"/></svg></span><h3>IT Infrastructure Services</h3><p>Network, server, hardware, and infrastructure management.</p><div class="category-meta"><span>8 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+          <a class="category-card reveal" href="#explorer" data-category-jump="cloud" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/Cloud-Services.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-cloud"/></svg></span><h3>Cloud Services</h3><p>Cloud migration, Microsoft 365, Azure, and cloud security.</p><div class="category-meta"><span>6 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+          <a class="category-card reveal" href="#explorer" data-category-jump="data" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/Network-Support.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-data"/></svg></span><h3>Data & Integration Services</h3><p>Connected systems, secure information, and reliable data flow.</p><div class="category-meta"><span>4 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+          <a class="category-card reveal" href="#explorer" data-category-jump="compliance" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/CO-IT-Support.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-clipboard"/></svg></span><h3>Compliance Services</h3><p>Security compliance, governance, and regulatory support.</p><div class="category-meta"><span>3 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+          <a class="category-card reveal" href="#explorer" data-category-jump="continuity" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/Data-Backup.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-refresh"/></svg></span><h3>Backup & Disaster Recovery</h3><p>Data protection, backup, recovery, and business continuity.</p><div class="category-meta"><span>3 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+          <a class="category-card reveal" href="#explorer" data-category-jump="mobility" style="--card-image:url('https://captainit.com/wp-content/uploads/2025/06/Computer-Support.jpg')"><span class="category-icon"><svg class="icon"><use href="#i-message"/></svg></span><h3>Mobility & Communication</h3><p>Device management, VoIP, and workplace communication.</p><div class="category-meta"><span>4 solutions</span><span>View services <svg class="icon-sm"><use href="#i-arrow"/></svg></span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="explorer-section" id="explorer">
+      <div class="container">
+        <div class="section-heading center reveal"><span class="eyebrow">Explore our services</span><h2>Start with the outcome you need.</h2><p>Select a service area to see how Captain IT can support your team and the related solutions available.</p></div>
+        <div class="explorer-shell reveal">
+          <div class="explorer-nav" role="tablist" aria-label="Service categories"></div>
+          <div class="explorer-panel">
+            <div class="panel-copy">
+              <span class="panel-kicker">Service category</span>
+              <h3 id="panelTitle"></h3>
+              <p id="panelDescription"></p>
+              <h4>How we help</h4>
+              <ul class="panel-bullets" id="panelBullets"></ul>
+              <h4>Related services</h4>
+              <div class="related" id="panelRelated"></div>
+              <a class="button button-primary" id="panelCta" href="#">View Services <svg class="icon-sm"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="panel-media">
+              <img id="panelImage" alt="">
+              <div class="included-card"><strong>What’s included</strong><div id="panelIncluded"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container">
+        <div class="section-heading center reveal"><span class="eyebrow">How we help</span><h2>Technology that creates business momentum.</h2><p>The goal isn’t more tools. It’s a smoother, safer, more capable business.</p></div>
+        <div class="benefit-grid">
+          <article class="benefit-card reveal"><div class="benefit-icon"><svg class="icon"><use href="#i-clock"/></svg></div><h3>Reduce Downtime</h3><p>Proactive monitoring and responsive support keep work moving.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon"><svg class="icon"><use href="#i-shield"/></svg></div><h3>Strengthen Security</h3><p>Layered protection reduces risk across people and systems.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon"><svg class="icon"><use href="#i-chart"/></svg></div><h3>Improve Efficiency</h3><p>Streamlined tools and automation remove everyday friction.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon"><svg class="icon"><use href="#i-cloud"/></svg></div><h3>Scale With Confidence</h3><p>Flexible solutions grow with your people and locations.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon"><svg class="icon"><use href="#i-compass"/></svg></div><h3>Expert Guidance</h3><p>Clear advice turns technology into a practical roadmap.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="industries">
+      <div class="container industries-inner">
+        <div class="section-heading center reveal"><span class="eyebrow">Industries we serve</span><h2>IT built around the way your organization works.</h2><p>Industry-aware solutions align support, security, compliance, and operations.</p></div>
+        <div class="industry-grid reveal">
+          <a class="industry-card" href="https://captainit.com/industries/manufacturing/"><svg class="icon"><use href="#i-building"/></svg><span>Manufacturing</span></a>
+          <a class="industry-card" href="https://captainit.com/industries/healthcare/"><svg class="icon"><use href="#i-shield"/></svg><span>Healthcare</span></a>
+          <a class="industry-card" href="https://captainit.com/industries/"><svg class="icon"><use href="#i-data"/></svg><span>Financial Services</span></a>
+          <a class="industry-card" href="https://captainit.com/industries/"><svg class="icon"><use href="#i-compass"/></svg><span>Education</span></a>
+          <a class="industry-card" href="https://captainit.com/industries/construction/"><svg class="icon"><use href="#i-server"/></svg><span>Construction</span></a>
+          <a class="industry-card" href="https://captainit.com/industries/"><svg class="icon"><use href="#i-clipboard"/></svg><span>Legal</span></a>
+          <a class="industry-card" href="https://captainit.com/industries/"><svg class="icon"><use href="#i-users"/></svg><span>Professional Services</span></a>
+          <a class="industry-card" href="https://captainit.com/industries/nonprofits/"><svg class="icon"><use href="#i-message"/></svg><span>Nonprofit</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <div class="section-heading center reveal"><span class="eyebrow">Our process</span><h2>A practical path to better IT.</h2><p>We learn the business first, stabilize what matters, and keep improving as your needs change.</p></div>
+        <div class="process-line">
+          <article class="process-step reveal"><span class="step-number">01</span><div><h3>Assess</h3><p>Understand your environment, goals, pain points, and risk.</p></div></article>
+          <article class="process-step reveal"><span class="step-number">02</span><div><h3>Recommend</h3><p>Build a prioritized roadmap with clear next steps.</p></div></article>
+          <article class="process-step reveal"><span class="step-number">03</span><div><h3>Implement</h3><p>Deploy improvements carefully with minimal disruption.</p></div></article>
+          <article class="process-step reveal"><span class="step-number">04</span><div><h3>Manage</h3><p>Support, monitor, secure, and document your systems.</p></div></article>
+          <article class="process-step reveal"><span class="step-number">05</span><div><h3>Improve</h3><p>Review performance and evolve the technology roadmap.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="container trust-grid">
+        <div class="quote-card reveal"><span class="quote-mark">“</span><blockquote>Captain IT has been a true partner. Their team is responsive, knowledgeable, and always looking out for our best interests.</blockquote><cite>— Captain IT Client</cite></div>
+        <div class="stats-grid reveal">
+          <div class="stat"><strong>15+</strong><span>Years Experience</span></div>
+          <div class="stat"><strong>24/7</strong><span>Monitoring & Support</span></div>
+          <div class="stat"><strong>100+</strong><span>Businesses Supported</span></div>
+          <div class="stat"><strong>95%</strong><span>Client Retention</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="container faq-grid">
+        <div class="faq-aside reveal"><span class="eyebrow">Frequently asked</span><h2>Good IT starts with a clear conversation.</h2><p>Tell us what’s working, what isn’t, and where the business needs to go next.</p><a href="mailto:hello@captainit.com">hello@captainit.com →</a></div>
+        <div class="faq-list reveal">
+          <details open><summary>What IT services do you offer?</summary><p>Captain IT provides managed and co-managed IT, responsive support, cybersecurity, cloud, consulting, network, infrastructure, backup, disaster recovery, communications, and compliance services.</p></details>
+          <details><summary>How do managed IT services work?</summary><p>Captain IT takes ongoing responsibility for monitoring, maintenance, user support, security, vendors, and technology planning under a predictable service relationship.</p></details>
+          <details><summary>Do you work with businesses of all sizes?</summary><p>Services are designed primarily for small and midsize organizations and can scale from a single location to distributed teams and multi-site environments.</p></details>
+          <details><summary>How quickly can you respond to issues?</summary><p>Response depends on the service arrangement and issue priority. Managed support clients receive a structured help desk and escalation process for efficient resolution.</p></details>
+          <details><summary>How do you keep systems secure?</summary><p>Security is layered across identities, endpoints, email, networks, cloud platforms, monitoring, employee practices, backup, and recovery planning.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">Let’s talk</span>
+          <h2>Get Reliable IT Support That Works for You – Start Here!</h2>
+          <p>Tell us about your IT needs and a Captain IT expert will be in touch to discuss the right next step.</p>
+          <div class="contact-lines">
+            <a class="contact-line" href="tel:8008349795"><span><svg class="icon-sm"><use href="#i-phone"/></svg></span>(800) 834-9795</a>
+            <a class="contact-line" href="mailto:hello@captainit.com"><span><svg class="icon-sm"><use href="#i-mail"/></svg></span>hello@captainit.com</a>
+          </div>
+          <div class="consult-box"><strong>Prefer to choose a time?</strong><p>Book a free consultation and discover how Captain IT can help your business thrive.</p><a class="button button-primary" href="https://captainit.com/services/#open-calendly">Book A Consultation</a></div>
+        </div>
+        <form class="contact-form reveal" id="consultationForm">
+          <div class="form-grid">
+            <div class="field"><label for="firstName">First Name *</label><input id="firstName" name="firstName" required autocomplete="given-name"></div>
+            <div class="field"><label for="lastName">Last Name</label><input id="lastName" name="lastName" autocomplete="family-name"></div>
+            <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+            <div class="field"><label for="company">Company *</label><input id="company" name="company" required autocomplete="organization"></div>
+            <div class="field"><label for="title">Title / Position</label><input id="title" name="title" autocomplete="organization-title"></div>
+            <div class="field full"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="What service are you interested in?"></textarea></div>
+          </div>
+          <button class="button button-primary form-submit" type="submit">Submit</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="https://captainit.com/wp-content/uploads/2025/06/captain-logo.svg" alt="Captain IT"><p>Managed IT, cybersecurity, cloud, consulting, continuity, and infrastructure services for Southern California businesses.</p><div class="area-tags"><span>Los Angeles</span><span>Orange County</span><span>Riverside</span><span>San Diego</span></div></div>
+        <div class="footer-col"><h3>Popular Services</h3><a href="https://captainit.com/managed-service-provider-los-angeles/">Managed IT Services</a><a href="https://captainit.com/co-managed-it-services-los-angeles/">Co-Managed IT</a><a href="https://captainit.com/cybersecurity-services-los-angeles/">Cybersecurity</a><a href="https://captainit.com/cloud-services-los-angeles/">Cloud Services</a><a href="https://captainit.com/it-consulting-los-angeles/">IT Consulting</a></div>
+        <div class="footer-col"><h3>Company</h3><a href="https://captainit.com/about-us/">About Us</a><a href="https://captainit.com/industries/">Industries</a><a href="https://captainit.com/blog/">Resources</a><a href="https://captainit.com/faqs/">FAQs</a><a href="https://captainit.com/contact-us/">Contact Us</a></div>
+        <div class="footer-col"><h3>Talk to Captain IT</h3><a href="tel:8008349795">(800) 834-9795</a><a href="mailto:hello@captainit.com">hello@captainit.com</a><a href="https://captainit.com/services/#open-calendly">Book a Consultation</a><a href="https://captainit.com/service-areas/">Service Areas</a><a href="https://captainit.com/support/">Support</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Captain IT. All rights reserved.</p><div><a href="https://captainit.com/terms-and-conditions/">Terms & Conditions</a><a href="https://captainit.com/privacy-policy/">Privacy Policy</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+    const serviceData = {
+      managed: {
+        label: "Managed IT Services", icon: "i-monitor",
+        description: "End-to-end IT management that keeps people productive, systems healthy, and technology aligned with the way your business operates.",
+        bullets: ["Proactive monitoring and maintenance", "Responsive user support", "Vendor and asset coordination", "Technology planning and reviews"],
+        related: [
+          ["Managed IT Services","https://captainit.com/managed-service-provider-los-angeles/"],["Co-Managed IT","https://captainit.com/co-managed-it-services-los-angeles/"],["Managed IT Support","https://captainit.com/it-support-los-angeles/"],["Emergency IT Support","https://captainit.com/emergency-it-support-los-angeles/"],["Onsite IT Support","https://captainit.com/onsite-it-support-los-angeles/"],["Remote IT Support","https://captainit.com/remote-it-support-los-angeles/"],["Help Desk Support","https://captainit.com/help-desk-support-los-angeles/"]
+        ],
+        included: ["24/7 monitoring", "Help desk", "Patching", "IT roadmap"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/IT-Support.jpg", cta: "https://captainit.com/managed-service-provider-los-angeles/"
+      },
+      security: {
+        label: "Cybersecurity Services", icon: "i-shield",
+        description: "Layered security that protects identities, endpoints, email, networks, cloud systems, and business data against evolving threats.",
+        bullets: ["Continuous security monitoring", "Identity and access safeguards", "Endpoint and network defense", "Risk visibility and response planning"],
+        related: [
+          ["Managed Cybersecurity","https://captainit.com/cybersecurity-services-los-angeles/"],["Email Encryption","https://captainit.com/secure-email-encryption-los-angeles/"],["Vulnerability Testing","https://captainit.com/vulnerability-testing-los-angeles/"],["Network Security","https://captainit.com/network-security-services-los-angeles/"],["Endpoint Security","https://captainit.com/end-point-security-los-angeles/"],["MFA Management","https://captainit.com/mfa-management-los-angeles/"],["Dark Web Monitoring","https://captainit.com/dark-web-monitoring-los-angeles/"]
+        ],
+        included: ["Threat protection", "MFA", "Endpoint security", "Risk reviews"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/Managed-Cybersecurity.jpg", cta: "https://captainit.com/cybersecurity-services-los-angeles/"
+      },
+      consulting: {
+        label: "IT Consulting Services", icon: "i-compass",
+        description: "Senior-level guidance for assessments, roadmaps, migrations, compliance initiatives, and high-impact technology decisions.",
+        bullets: ["Business-aligned technology strategy", "Clear priorities and budgeting", "Project planning and oversight", "Compliance and risk guidance"],
+        related: [
+          ["IT Consulting","https://captainit.com/it-consulting-los-angeles/"],["Cloud Migration Consulting","https://captainit.com/cloud-migration-consulting-los-angeles/"],["Virtual CIO","https://captainit.com/virtual-cio-services-los-angeles/"],["IT Assessment","https://captainit.com/it-assessment-los-angeles/"],["Governance, Risk & Compliance","https://captainit.com/governance-risk-and-compliance-services-los-angeles/"]
+        ],
+        included: ["Assessments", "Roadmaps", "Project design", "Executive guidance"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/IT-Consulting.jpg", cta: "https://captainit.com/it-consulting-los-angeles/"
+      },
+      infrastructure: {
+        label: "IT Infrastructure Services", icon: "i-server",
+        description: "Reliable servers, networks, cabling, wireless, and hardware designed to support performance today and growth tomorrow.",
+        bullets: ["Network design and management", "Server modernization", "Business wireless and connectivity", "Predictable hardware lifecycle"],
+        related: [
+          ["Managed Network Support","https://captainit.com/network-support-los-angeles/"],["Cisco WiFi","https://captainit.com/cisco-wifi-los-angeles/"],["Network Cabling","https://captainit.com/network-cabling-los-angeles/"],["Fortinet","https://captainit.com/fortinet-support-los-angeles/"],["Ubiquiti","https://captainit.com/ubiquiti-support-los-angeles/"],["Server Virtualization","https://captainit.com/server-virtualization-los-angeles/"],["Hardware as a Service","https://captainit.com/hardware-as-a-service-los-angeles/"]
+        ],
+        included: ["Networks", "Servers", "Cabling", "Hardware lifecycle"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/Server-Support.jpg", cta: "https://captainit.com/network-support-los-angeles/"
+      },
+      cloud: {
+        label: "Cloud Services", icon: "i-cloud",
+        description: "Secure cloud platforms and modern workplace tools that make collaboration easier and support flexible work.",
+        bullets: ["Migration planning and delivery", "Microsoft platform expertise", "Cloud configuration and security", "Ongoing administration and optimization"],
+        related: [
+          ["Managed Cloud Services","https://captainit.com/cloud-services-los-angeles/"],["Microsoft 365","https://captainit.com/microsoft-365-consulting-los-angeles/"],["Managed DaaS","https://captainit.com/managed-daas-los-angeles/"],["Microsoft Azure","https://captainit.com/azure-consulting-los-angeles/"],["Cloud Security","https://captainit.com/cloud-security-los-angeles/"],["Email Migration","https://captainit.com/email-migration-services-los-angeles/"]
+        ],
+        included: ["Microsoft 365", "Azure", "Migration", "Cloud security"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/Cloud-Services.jpg", cta: "https://captainit.com/cloud-services-los-angeles/"
+      },
+      data: {
+        label: "Data & Integration Services", icon: "i-data",
+        description: "Connected systems and protected information that help teams work consistently across applications, offices, and devices.",
+        bullets: ["Secure information access", "Email and system migration", "Network-to-cloud connectivity", "Data protection and availability"],
+        related: [
+          ["Email Migration","https://captainit.com/email-migration-services-los-angeles/"],["Microsoft 365","https://captainit.com/microsoft-365-consulting-los-angeles/"],["Data Backup","https://captainit.com/data-backup-los-angeles/"],["SD-WAN","https://captainit.com/sd-wan-consulting-los-angeles/"]
+        ],
+        included: ["Connectivity", "Migration", "Data access", "Availability"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/Network-Support.jpg", cta: "https://captainit.com/email-migration-services-los-angeles/"
+      },
+      compliance: {
+        label: "Compliance Services", icon: "i-clipboard",
+        description: "Practical governance, security controls, and evidence that help your organization manage risk and meet regulatory expectations.",
+        bullets: ["Security control assessment", "Policy and process guidance", "Risk prioritization", "Remediation planning and support"],
+        related: [
+          ["Governance, Risk & Compliance","https://captainit.com/governance-risk-and-compliance-services-los-angeles/"],["IT Assessment","https://captainit.com/it-assessment-los-angeles/"],["Vulnerability Testing","https://captainit.com/vulnerability-testing-los-angeles/"]
+        ],
+        included: ["Risk reviews", "Controls", "Policies", "Remediation"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/CO-IT-Support.jpg", cta: "https://captainit.com/governance-risk-and-compliance-services-los-angeles/"
+      },
+      continuity: {
+        label: "Backup & Disaster Recovery", icon: "i-refresh",
+        description: "Resilience planning and protected backups that keep essential work moving and make recovery more predictable.",
+        bullets: ["Monitored business data backups", "Documented recovery procedures", "Business impact planning", "Recovery testing and improvement"],
+        related: [
+          ["Business Continuity Planning","https://captainit.com/business-continuity-planning-los-angeles/"],["Disaster Recovery","https://captainit.com/disaster-recovery-los-angeles/"],["Data Backup","https://captainit.com/data-backup-los-angeles/"]
+        ],
+        included: ["Backup", "Recovery plans", "Testing", "Continuity"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/Data-Backup.jpg", cta: "https://captainit.com/business-continuity-planning-los-angeles/"
+      },
+      mobility: {
+        label: "Mobility & Communication", icon: "i-message",
+        description: "Communication and workplace technology that keeps people connected, productive, and supported wherever work happens.",
+        bullets: ["Business voice and communications", "Secure remote work access", "Managed desktop environments", "Reliable office and site connectivity"],
+        related: [
+          ["VoIP Phone Systems","https://captainit.com/voip-phone-system-los-angeles/"],["Managed DaaS","https://captainit.com/managed-daas-los-angeles/"],["Remote IT Support","https://captainit.com/remote-it-support-los-angeles/"],["SD-WAN","https://captainit.com/sd-wan-consulting-los-angeles/"]
+        ],
+        included: ["VoIP", "Remote work", "Managed desktops", "Connectivity"],
+        image: "https://captainit.com/wp-content/uploads/2025/06/Computer-Support.jpg", cta: "https://captainit.com/voip-phone-system-los-angeles/"
+      }
+    };
+
+    const explorerNav = document.querySelector(".explorer-nav");
+    const panelTitle = document.querySelector("#panelTitle");
+    const panelDescription = document.querySelector("#panelDescription");
+    const panelBullets = document.querySelector("#panelBullets");
+    const panelRelated = document.querySelector("#panelRelated");
+    const panelIncluded = document.querySelector("#panelIncluded");
+    const panelImage = document.querySelector("#panelImage");
+    const panelCta = document.querySelector("#panelCta");
+
+    function renderService(key) {
+      const item = serviceData[key] || serviceData.managed;
+      document.querySelectorAll(".explorer-tab").forEach(tab => tab.classList.toggle("active", tab.dataset.key === key));
+      panelTitle.textContent = item.label;
+      panelDescription.textContent = item.description;
+      panelBullets.innerHTML = item.bullets.map(text => "<li>" + text + "</li>").join("");
+      panelRelated.innerHTML = item.related.map(link => '<a href="' + link[1] + '">' + link[0] + "</a>").join("");
+      panelIncluded.innerHTML = item.included.map(text => '<span><svg class="icon-sm"><use href="#i-check"/></svg>' + text + "</span>").join("");
+      panelImage.src = item.image;
+      panelImage.alt = item.label + " illustration";
+      panelCta.href = item.cta;
+      panelCta.firstChild.textContent = "View " + item.label + " ";
+    }
+
+    Object.entries(serviceData).forEach(([key, item]) => {
+      const button = document.createElement("button");
+      button.className = "explorer-tab" + (key === "managed" ? " active" : "");
+      button.type = "button";
+      button.dataset.key = key;
+      button.setAttribute("role", "tab");
+      button.innerHTML = '<svg class="icon-sm"><use href="#' + item.icon + '"/></svg>' + item.label;
+      button.addEventListener("click", () => renderService(key));
+      explorerNav.appendChild(button);
+    });
+    renderService("managed");
+
+    document.querySelectorAll("[data-category-jump]").forEach(card => {
+      card.addEventListener("click", () => setTimeout(() => renderService(card.dataset.categoryJump), 50));
+    });
+
+    const mobileToggle = document.querySelector(".mobile-toggle");
+    const mobileNav = document.querySelector(".mobile-nav");
+    mobileToggle.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("open");
+      document.body.classList.toggle("nav-open", open);
+      mobileToggle.setAttribute("aria-expanded", String(open));
+      mobileToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      mobileToggle.innerHTML = open
+        ? '<svg class="icon" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        : '<svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    });
+    mobileNav.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        mobileNav.classList.remove("open");
+        document.body.classList.remove("nav-open");
+        mobileToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelector("#consultationForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const status = document.querySelector("#formStatus");
+      status.textContent = "Thanks — this prototype form is ready to connect to your website form handler.";
+      event.currentTarget.reset();
+    });
+
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .08 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
